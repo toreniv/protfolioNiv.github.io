@@ -1,221 +1,131 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Niv Toren's Protfolio Website</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://kit.fontawesome.com/dd9d1bd4c4.js" crossorigin="anonymous"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Niv Toren | Electrical & Electronic Engineer</title>
+<meta name="description" content="Explore Niv Toren’s engineering projects in embedded hardware, processor design, robotics and intelligent computing.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script defer src="assets/libraries/three.min.js"></script>
+<script defer src="assets/libraries/gsap.min.js"></script>
+<script defer src="assets/libraries/ScrollTrigger.min.js"></script>
+<script defer src="assets/libraries/lenis.min.js"></script>
+<script defer src="script.js"></script>
 </head>
 <body>
-  <div id="header">
-    <div class="container">
-        <nav>
-          <img src="img/logo.png" class="logo">
-          <ul id="sidemenu">
-            <li><a href="#header">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#protfolio">Protfolio</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <i class="fas fa-times" onclick="closemenu()" style="color: #eeff00;"></i>
-          </ul>
-          
-          <i class="fas fa-bars" onclick="openmenu()" style="color: #eeff00;"></i>
-          
-        </nav>
-        <div class="header-text">
-          <p>Electrical Engineering student </p>
-          <h1>Hello there! My name is <br><span>Niv</span> and welcome to my <br>protfilio</h1>
-        </div>
-    </div>
-  </div>
-  <!------------about------------>
-  
-  <div id="about">
-    <div class="container">
-      <div class="row">
-        <div class="about-col-1">
-          <img src="img/about_me.jpg">
-        </div>
-        <div class="about-col-2">
-          <h1 class="sub-title">About me</h1>
-          <p>
-            My name is Niv Toren, I'm 24 from Petah Tiqva and I'm studing Electrical Engineering in Shenkar collage. I'm also work full time job as helpdesk and IT in Maman group.
-            Welcome to my protfilio!
-          </p>
-          <div class="tab-titles">
-          <p class="tab-links active-link" onclick="opentab('skills')" >Skills</p>
-          <p class="tab-links" onclick="opentab('experience')"  >Experience</p>
-          <p class="tab-links" onclick="opentab('education')" >Education</p>
-          
-          </div>
-          <div class="tab-contents active-tab" id="skills">
-            <ul>
-              <li><span>IT and helpdesk guy</span><br>Good technical sense and extensive knowledge of computing and networks. </li>
-              <li><span>C/C++ and Arduino Development</span><br>Academic course was taught and project about Arduino was completed. </li>
-              <li><span>Persuasive and sales skills</span><br>Has more than two years of experience in technological sales. </li>
-              <li><span>Python and Raspberry Pi</span><br>Completed a course in Python programming and Raspberry Pi, gaining hands-on experience in developing projects. </li>
-              <li><span>SolidWorks</span><br>Proficient in SolidWorks, gained through coursework and practical assignments. </li>
-              <li><span>Advanced Electrical Engineering Courses</span><br>Completed advanced courses in Electrical Engineering, enhancing knowledge in the field.</li>
-              
-            </ul>
-          </div>
-             <div class="tab-contents" id="experience">
-            <ul>
-              <li><span>2022-Now</span><br>IT and helpdesk guy in Maman group. </li>
-              <li><span>2021-2022</span><br>Sales and technical master in Suny-Samsung communication. </li>
-              <li><span>2020-2021</span><br>Sales and technical master in Pelephone. </li>
-              <li><span>2018-2020</span><br>Technical electronics warrior in ICT corps in IDF. </li>
-            </ul>
-          </div>
-          <div class="tab-contents" id="education">
-            <ul>
-              <li><span>2022-now</span><br>Electrical Engineering student.</li>
-              <li><span>2014-2017</span><br>Ben-Gurion high-school.  </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>  
-
-<!----services----->
-<div id="services">
-  <div class="container">
-    <h1 class="sub-title">My Services</h1>
-    <div class="services-list">
-      <div>
-        <i class="fa-solid fa-code" style="color: #fae500;"></i>
-        <h2>Web Development</h2>
-        <p>Web development courses</p>
-        <a href="#">Learn more</a>
-      </div>
-      <div>
-        <i class="fa-solid fa-microchip" style="color: #fae500;"></i>
-        <h2>C, C++ , Python, Raspberry pi Develop and Arduino develop</h2>
-        <p>Academic courses was taken</p>
-        <a href="#">Learn more</a>
-      </div>
-      <div>
-        <i class="fa-solid fa-terminal" style="color: #fae500;"></i>
-        <h2>Technical support and services </h2>
-        <p>Supports and repairs computing devices</p>
-        <a href="#">Learn more</a>
-      </div>
-
-    </div>
-  </div>
+<a class="skip" href="#projects">Skip to work</a><div id="progress"></div>
+<header><a href="#home" class="logo" aria-label="NT. Niv Toren home">NT<span>.</span></a><button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="#work">Work</a><a href="#lab">Engineering Lab</a><a href="#about">About</a><a href="#contact">Contact</a><div class="socials"></div><a class="btn" target="_blank" href="assets/documents/Niv-Toren.pdf">Resume ↗</a></nav></header>
+<template id="demoPlayback">
+ <div class="demoPlayback">
+  <button type="button" class="motionButton">
+   <svg aria-hidden="true" viewBox="0 0 24 24"><path class="pauseGlyph" d="M6 4h4v16H6zm8 0h4v16h-4z"/><path class="playGlyph" d="M6 3l14 9-14 9z"/></svg>
+   <span aria-hidden="true"><i></i></span>
+  </button>
+  <button type="button" class="explore" hidden>Manual</button>
+ </div>
+</template>
+<main>
+<section id="home" aria-label="Engineering universe">
+<div class="stage">
+<div id="universe">
+<svg class="fabric" viewBox="0 0 800 800" aria-hidden="true">
+<defs>
+<pattern id="substrate" width="60" height="36" patternUnits="userSpaceOnUse"><path d="M0 0L60 36M60 0L0 36" stroke="#7198ab" stroke-opacity=".13" fill="none"/><circle cx="30" cy="18" r="1.4" fill="#729aae"/></pattern>
+<radialGradient id="soft"><stop offset=".35" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>
+<mask id="feather"><circle cx="400" cy="400" r="400" fill="url(#soft)"/></mask>
+</defs>
+<rect width="800" height="800" fill="url(#substrate)" mask="url(#feather)"/>
+<g id="circuits"></g></svg>
+<a href="#mips" class="object processor" aria-label="Processor · Explore MIPS" title="MIPS processor"><div id="scene"><img id="fallback" fetchpriority="low" src="assets/images/chip.png" alt=""></div></a>
+<a href="#lux" class="object rover" aria-label="Rover · Explore LuxRover" title="LuxRover">
+<div class="cone"></div><div class="sprite"></div>
+<svg viewBox="0 0 628 628" aria-hidden="true">
+<g stroke="#abfbff" fill="none" stroke-width="3" stroke-dasharray="15 10" opacity=".75">
+<ellipse class="wheel" cx="462" cy="503" rx="23" ry="59" transform="rotate(12 462 503)"/><ellipse class="wheel" cx="585" cy="395" rx="17" ry="51" transform="rotate(12 585 395)"/></g>
+<circle cx="232" cy="114" r="12" fill="#6afaff" class="pulseLight"/><path stroke="#63eeff" d="M148 244q-30 15 -14 43M130 233q-39 18 -19 66" fill="none" stroke-width="4" class="pulseLight"/></svg></a>
+<a href="#about" class="object server" aria-label="Infrastructure · IT experience" title="IT infrastructure"><div class="sprite"></div><i></i></a>
+<a href="#scale" class="object board" aria-label="Microcontroller · SmartBite" title="SmartBite"><div class="sprite"></div>
+<svg viewBox="0 0 200 200" aria-hidden="true"><path class="radio" d="M152 64q12 0 12 12M152 54q22 0 22 22M152 44q32 0 32 32"/></svg></a>
+<a href="#audio" class="object scopeBox" aria-label="Oscilloscope · BabyCry" title="BabyCry signal processing"><div class="sprite"></div><div class="beam"></div></a>
+<div class="overlay perception"><b>CAM / 01</b><span>Field of view</span><svg viewBox="0 0 200 60" aria-hidden="true"><path d="M0 50H65V14H120V50H200"/></svg></div>
+<div class="overlay terminal"><b>NETWORK / DEMO</b><br>› link status<br><span>● connected</span><br>› test path <i>_</i></div>
+<div class="overlay signal"><b>SIMULATED INPUT</b><br><span id="reading">1.65 V</span><svg viewBox="0 0 200 60" aria-hidden="true"><path d="M0 50H25V10H60V50H95V10H130V50H165V10H200"/></svg></div>
 </div>
-
-<!----------------protfolio-------------->
-<div id="protfolio">
-  <div class="container">
-    <h1 class="sub-title">My Works</h1>
-    <div class="work-list">
-      <div class="work">
-        <img src="img/project.png">
-        <div class="layer">
-          <h3>Distance meter for cars</h3>
-          <p>Distance meter arduino project has written in C++ language.</p>
-          <a href="img/arduino_project.pdf"><i class="fa-solid fa-paperclip" style="color: #deed07;"></i></a>
-         </div>
-      </div>
-      <div class="work">
-        <img src="img/wordle.png">
-        <div class="layer">
-          <h3>Wordle game</h3>
-          <p>The next project on the subject of the Word game that deals with assembling words after guessing a few letters<br> Written in C.</p>
-          <a href="img/cpp_project.pdf"><i class="fa-solid fa-paperclip" style="color: #deed07;"></i></a>
-      </div>
-    </div>
-  </div>
-  <a href="#" class="btn">See more</a>
+<div class="intro">
+<div class="name">NIV TOREN</div><small>Electrical &amp; Electronic Engineer</small>
+<h1><span>Driven by curiosity.</span><span>Inspired by <br>engineering.</span></h1>
+<p>Exploring embedded systems, digital design, robotics and intelligent technologies through hands-on projects.</p>
+<div class="row"><a class="btn primary" href="#projects">Explore work <b>↓</b></a><div class="socials"></div></div>
 </div>
+<div class="datum"><div class="chapNav" role="group" aria-label="Hero chapters"></div><a href="#projects" class="skipHero">Skip animation ↓</a></div>
+</div></section>
 
-<!-----contact-------->
-<div id="contact">
-  <div class="container">
-    <div class="row">
-      <div class="contact-left">
-      <h1 class="sub-title">Contact Me</h1>
-      <p><i class="fa-regular fa-paper-plane"></i> torenniv@gmail.com</p>
-      <p><i class="fa-solid fa-phone"></i> 0558821022</p>
-      <div class="social-icons">
-        <a href="https://www.facebook.com/torenniv/"><i class="fa-brands fa-facebook"></i></a>
-        <a href="https://www.instagram.com/niv.toren/"><i class="fa-brands fa-instagram"></i></a>
-        <a href="https://www.linkedin.com/in/toreniv"><i class="fa-brands fa-linkedin"></i></a>
-      </div>
-      <a href="img/Niv Toren_CV.pdf" download class="btn btn2">Download CV</a>
-      </div>
-      <div class="contact-right">
-        <form name="submit-to-google-sheet" >
-          
-          <input type="text" name="Name" placeholder="Your Name" required>
-          <input type="email" name="Email" placeholder="Your mail" required>
-          <textarea name="Messege"  rows="6" placeholder="Your Messege"></textarea>
-          <button type="submit" class="btn btn2">Submit</button>
-        </form>
-        <span id="msg"></span>
-      </div>
-    </div>
-  </div>
-  <div class="copyright">
-    <p>Copyright <i class="fa-solid fa-tower-broadcast"></i> Niv Toren</p>
-  </div>
+<section id="projects">
+<div class="story">
+<div class="film">
+<video muted loop playsinline preload="none" poster="assets/videos/glove.jpg" src="assets/videos/resq-film.mp4" aria-label="AI concept film of the proposed ResQ system"></video>
+<div class="row controls"><button id="play" title="Play or pause the film">Play</button><button id="sound">Unmute</button><button id="full" aria-label="Fullscreen">⛶</button></div>
 </div>
+<div class="feature">
+<small>Featured engineering project</small><h2>Every second counts.</h2>
+<h3>ResQBand × ResQVision</h3>
+<p>Connecting embedded systems, computer vision and physiological intelligence.</p>
+<div class="row"><button id="watch"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 0L12 6L2 12Z" fill="currentColor"/></svg> Watch film</button><a href="#resq" class="btn">Explore the technology →</a></div>
+<dl class="highlights"><div><dt>LoRa</dt><dd>Wireless telemetry</dd></div><div><dt>CUDA</dt><dd>GPU acceleration</dd></div><div><dt>AI</dt><dd>Multimodal fusion</dd></div></dl>
+</div></div>
+<div class="index" id="work"><small>Selected work</small><h2>Learning through building.</h2><div id="filters" class="row"></div><div id="links"></div></div>
+<div id="chapters"></div></section>
+<section id="lab"><small>Interactive playground</small><h2>Engineering Lab<span>.</span></h2>
+<div id="modules" role="group" aria-label="Engineering experiments" class="row"></div><div id="bench" aria-label="Interactive experiment"></div></section>
+<section id="about"><div class="bio"><img loading="lazy" src="assets/images/niv.jpg" alt="Niv Toren"><div><small>About me</small><h2>Niv Toren<span>.</span></h2>
+<h3>B.Sc. in Electrical &amp; Electronics Engineering</h3><p>Shenkar College · GPA 90/100</p>
+<p>I like working where circuits meet code. My projects range from routing data through a processor to helping a rover decide when to turn. I’m especially interested in embedded systems, digital design, robotics and computer vision.</p>
+<p>At Maman Group, I worked in IT support from 2022 to October 2026, troubleshooting hardware, operating systems and networks for a team serving over 500 users.</p>
+<div class="row"><div class="socials"></div><a class="btn" download href="assets/documents/Niv-Toren.pdf">Download resume ↓</a></div></div></div><div id="skills"></div></section>
+<section id="contact"><small>Contact</small><h2>Let's build something<br><span>meaningful.</span></h2>
+<div class="row"><a class="btn primary" href="mailto:torenniv@gmail.com">torenniv@gmail.com ↗</a><a href="https://www.linkedin.com/in/toreniv">LinkedIn ↗</a><a href="https://github.com/toreniv">GitHub ↗</a><a download href="assets/documents/Niv-Toren.pdf">Resume ↓</a></div>
+<footer><div class="socials"></div><a class="logo" href="#home">NT<span>.</span></a>Designed around engineering. Built with curiosity.</footer></section>
 
-<script>
+</main>
+<template id="processorIntro">
+ <div class="silicon">
+ <img src="assets/images/mips/silicon.png" loading="lazy" width="2172" height="724" alt="Conceptual rendering of an exposed silicon die">
+ <div><small>Computer architecture</small>
+ <h2>Inside the<br>processor.</h2>
+ <p>32-bit MIPS Pipelined Architecture</p></div>
+ <span>Concept render · RTL design</span>
+ </div>
+ <dl class="m-stats"><div><dt>32-bit</dt><dd>Architecture</dd></div><div><dt>5</dt><dd>Pipeline stages</dd></div><div><dt>4/4</dt><dd>Test programs passed</dd></div></dl>
+ <div class="chapterHead">
+ <small>01 / Interactive datapath</small><h3>Five stages. Overlapping execution.</h3>
+ <p class="contribution">Step through the pipeline to see how it handles data dependencies and taken branches.</p>
+ </div>
+</template>
+<template id="processorEvidence">
+ <div class="m-block">
+ <small>02 / ModelSim</small><h3>Verification Lab</h3>
+ <p>Each program checks a memory write against its expected address and value.</p>
+ <div class="testTabs" role="group" aria-label="Verification program"></div>
+ <div class="testFacts" aria-live="polite"></div>
+ <div class="viewer">
+ <div class="tools"><strong>ModelSim waveform</strong>
+ <button data-action="out" aria-label="Zoom out">−</button><button data-action="in" aria-label="Zoom in">+</button>
+ <button data-action="fit">Fit</button><button data-action="full">Fullscreen</button>
+ </div>
+ <div class="waveWindow" data-lenis-prevent tabindex="0" role="group" aria-label="Waveform. Use plus or minus to zoom, arrow keys to pan, and zero to fit."><img loading="lazy" draggable="false" alt=""></div>
+ <div class="waveFoot"><span>Drag or use arrow keys to pan when zoomed.</span><a target="_blank" rel="noopener">Original PNG ↗</a></div>
+ </div>
+ <p class="m-note">All four programs passed without reported assertion violations, but these tests cover only selected instructions and hazards.</p>
+ </div>
+ <div class="m-block m-contribution">
+  <div><small>03 / My contribution</small><h3>From one cycle to five stages.</h3>
+  <p>Mohamed Maged Elkholy of Alexandria University designed the single-cycle baseline.</p>
+  <p>I added four pipeline register boundaries, forwarding and hazard detection in SystemVerilog, then built the testbench and verification scripts.</p></div>
+  <div class="m-comparison">
+   <div class="compareControls" role="group" aria-label="Compare architectures"></div>
+   <div class="compareCore" aria-hidden="true"></div>
+   <p class="compareText" aria-live="polite"></p>
+  </div>
+ </div>
+</template>
 
-var tablinks = document.getElementsByClassName("tab-links");
-var tabcontents = document.getElementsByClassName("tab-contents");
-
-function opentab(tabname){
-  for (tablink of tablinks){
-    tablink.classList.remove("active-link");
-  }
-  for (tabcontent of tabcontents){
-    tabcontent.classList.remove("active-tab");
-  }
- event.currentTarget.classList.add("active-link");
- document.getElementById(tabname).classList.add("active-tab");
-}
-</script>
-<script>
-
-var sidemenu=document.getElementById("sidemenu");
-
-function openmenu(){
-  sidemenu.style.right="0";
-
-}
-function closemenu(){
-  sidemenu.style.right="-200px";
-  
-}
-
-</script>
-
-<script>
-  const scriptURL = 'https://script.google.com/macros/s/AKfycbyiRlUl9vePIJ0cFPjdXEyIflvG0Sn00G3EoKgEY3O7kbd4HlHV48o1zR5Lw4Bs-kXf/exec'
-  const form = document.forms['submit-to-google-sheet']
-  const msg = document.getElementById("msg")
-
-  form.addEventListener('submit', e => {
-    e.preventDefault()
-    fetch(scriptURL, { method: 'POST', body: new FormData(form)})
-      .then(response => {
-        msg.innerHTML = "Message sent successfully!"
-        setTimeout(function(){
-          msg.innerHTML = ""
-
-        }, 5000)
-        form.reset()
-
-      })
-      .catch(error => console.error('Error!', error.message))
-  })
-</script>
-
-</body>
-</html>
+</body></html>
